@@ -1,18 +1,6 @@
-# PROYECTO ATD - Planificador de una tarde de cine
-# Este es el CLIENTE: pregunta al usuario y le pide los datos al servidor (servidor.py) por sockets.
-#
-# Pasos:
-#   1. el usuario escribe la ciudad
-#   2. TIEMPO;ciudad          -> tiempo de hoy (AEMET)
-#   3. CINES;ciudad           -> lista de cines de la ciudad (Sensacine)
-#   4. el usuario elige un cine por numero
-#   5. CARTELERA;cine;codigo  -> peliculas y horarios de ese cine (Sensacine)
-#   6. SITIOS;cine;ciudad     -> sitios para comer cerca del cine (Google Maps)
-#   Al final se guarda todo en la carpeta datos/
-#
-# Para ejecutarlo hay que tener primero el servidor abierto en otra terminal:
-#   python servidor.py
-#   python main.py
+
+
+
 
 import json
 from pathlib import Path
@@ -23,7 +11,7 @@ import pandas as pd
 CARPETA = Path("datos")
 SERVIDOR = "localhost"   # si el servidor esta en otro ordenador aqui va su IP
 PUERTO = 10000
-RADIO_METROS = 500       # el radio que usa sitios.py, lo ponemos aqui solo para el print
+RADIO_METROS = 500       
 
 
 def pedir(*partes):
@@ -62,7 +50,7 @@ def pedir_numero(mensaje, maximo):
 def mostrar_tiempo(ciudad):
     try:
         t = pedir("TIEMPO", ciudad)
-    except RuntimeError as e:  # si AEMET falla, el programa sigue: el tiempo es un extra
+    except RuntimeError as e:  # si AEMET falla, el programa sigue
         print(f"  (No se pudo consultar el tiempo: {e})")
         return None
     if not t:
@@ -76,11 +64,11 @@ def mostrar_tiempo(ciudad):
 
 
 def elegir_cine(ciudad):
-    cines = dict(pedir("CINES", ciudad))                   # lo pasamos a diccionario {nombre: codigo}
+    cines = dict(pedir("CINES", ciudad))                  
     if not cines:
         return None, None
 
-    # Si hay muchos (Madrid, Barcelona...), dejamos filtrar por parte del nombre
+    # Si hay muchos dejamos filtrar por parte del nombre
     if len(cines) > 15:
         filtro = input(f"\nHay {len(cines)} cines. Escribe parte del nombre para filtrar "
                        "(Intro = ver todos): ").strip().lower()
