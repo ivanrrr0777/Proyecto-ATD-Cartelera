@@ -1,16 +1,5 @@
-# SERVIDOR del proyecto (sockets TCP)
-# Está hecho a partir del servidor TCP de la práctica 8 de sockets.
-# El servidor es el que saca los datos (AEMET, Sensacine y Google), el cliente (main.py)
-# solo se los pide y los enseña. Por eso las claves del .env solo las necesita el servidor.
-#
-# Las peticiones son texto separado por ; como en la práctica (ENVIAR;destino;mensaje):
-#   TIEMPO;ciudad
-#   CINES;ciudad
-#   CARTELERA;nombre_cine;codigo_cine
-#   SITIOS;nombre_cine;ciudad
-# y el servidor contesta con los datos pasados a texto JSON.
-#
-# Para probarlo sin el cliente: telnet localhost 10000  y escribir por ejemplo TIEMPO;Valencia
+
+
 
 import json
 from socket import *
