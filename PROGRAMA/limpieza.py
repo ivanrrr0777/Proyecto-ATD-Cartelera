@@ -1,11 +1,10 @@
 # LIMPIEZA Y FILTRADO DE LOS DATOS
-# Cada web escribe las cosas a su manera, asi que aqui lo dejamos todo igual
-# antes de enseñarselo al usuario. Lo usa el servidor.
+
 
 import pandas as pd
 
 
-# ---------------- CARTELERA ----------------
+
 
 def normalizar_idioma(texto):
     # En Sensacine sale "En V.O.S.E.", "En Versión Original subtitulada", "En Versión Española"...
@@ -37,7 +36,7 @@ def limpiar_cartelera(df):
     return df.reset_index(drop=True)
 
 
-# ---------------- SITIOS PARA COMER ----------------
+
 
 # Google da el precio asi, lo cambiamos por euros
 PRECIOS = {
