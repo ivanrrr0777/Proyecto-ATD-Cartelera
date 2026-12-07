@@ -49,7 +49,7 @@ def atender(partes):
     raise ValueError("Peticion desconocida: " + accion)
 
 
-# Esto es igual que en la practica: crear socket, bind, listen y esperar clientes
+
 socket_servidor = socket(AF_INET, SOCK_STREAM)
 socket_servidor.bind(('', PUERTO))
 socket_servidor.listen()
@@ -64,8 +64,7 @@ try:
         recibido = recibido.rstrip('\r\n')  # esto es por si lo probamos con telnet
         print(direccion, "->", recibido)
 
-        # si algo falla (por ejemplo AEMET no responde) no queremos que se caiga el servidor,
-        # asi que le mandamos el error al cliente y ya decide el que hacer
+       
         try:
             respuesta = {"ok": True, "datos": atender(recibido.split(";"))}
         except Exception as e:
